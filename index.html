@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Aim Trainer</title>
+
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                background: #111;
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-family: sans-serif;
+            }
+
+            #circle {
+                width: 60px;
+                height: 60px;
+                background: #e63946;
+                border-radius: 50%;
+                position: absolute;
+                cursor: pointer;
+                transition: transform 0.05s;
+            }
+
+            #score {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="score">Score: 0</div>
+        <div id="circle"></div>
+
+        <script>
+            const circ = document.getElementById("circle");
+            const scoreText = document.getElementById("score");
+            let score = 0;
+
+            function moveCircle() {
+                const x = Math.random() * (window.innerWidth - 60);
+                const y = Math.random() * (window.innerHeight - 60);
+                 circ.style.left = x + "px";
+                 circ.style.top = y + "px";
+            };
+
+            circ.addEventListener("click", () => {
+                score++;
+                scoreText.textContent = "Score: " + score;
+                moveCircle();
+            });
+        </script>
+    </body>
+</html>
